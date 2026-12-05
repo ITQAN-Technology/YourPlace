@@ -9,6 +9,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
     <script src="i18n.js"></script>
 
     <script>
@@ -101,6 +102,15 @@
             transform: translateX(100%);
             z-index: 2;
             transition: transform 1.8s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        /* ضبط أبعاد صورة/كانفاس QR Code داخل الصندوق */
+        #siteQrCode img,
+        #siteQrCode canvas {
+            width: 96px !important;
+            height: 96px !important;
+            display: block;
+            margin: 0 auto;
         }
     </style>
 </head>
@@ -240,7 +250,7 @@
 
     </header>
  
-    <!-- الفوتر (Footer) مع زر حجز واتساب ثابت في الأسفل وخلفيته ذهبية -->
+    <!-- الفوتر (Footer) مع زر حجز واتساب في الجانب و QR Code لرابط الموقع في الجانب المقابل -->
     <footer id="contact-section" class="bg-black border-t border-marasy-border py-10 px-4 sm:px-8">
         <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
             
@@ -270,13 +280,19 @@
                 <p data-i18n="footer_copyright" class="text-gray-500 text-xs">© 2026 مكانك هنا. جميع الحقوق محفوظة.</p>
             </div>
 
-            <!-- عمود موازنة على اليمين في الديسكتوب لإبقاء النص في منتصف الشاشة بالضبط -->
-            <div class="hidden md:block w-36 shrink-0"></div>
+            <!-- باركود (QR Code) عنوان الموقع بنفس مكان عمود الموازنة -->
+            <div class="w-36 shrink-0 flex flex-col items-center justify-center">
+                <a id="siteQrLink" href="#" target="_blank" rel="noopener noreferrer" title="افتح رابط الموقع"
+                   class="bg-white p-2 rounded-2xl shadow-lg transition transform hover:scale-105 block">
+                    <div id="siteQrCode" class="w-24 h-24 flex items-center justify-center"></div>
+                </a>
+                <span id="siteQrCaption" data-i18n="footer_qr_label" class="text-xs text-gray-200 font-semibold mt-2">امسح الرابط</span>
+            </div>
 
         </div>
     </footer>
 
-    <!-- سكريبت السلايدر بنظام الزق البطيء كل 5 ثوانٍ -->
+    <!-- سكريبت السلايدر بنظام الزق البطيء كل 5 ثوانٍ + توليد QR لعنوان الموقع -->
     <script>
         function initPushSlider(containerId, intervalMs) {
             const container = document.getElementById(containerId);
@@ -313,6 +329,39 @@
             }, intervalMs);
         }
 
+        function initSiteQrCode() {
+            const qrContainer = document.getElementById('siteQrCode');
+            const qrLink = document.getElementById('siteQrLink');
+            if (!qrContainer) return;
+
+            // إذا أردت تثبيت رابط معين بدلاً من الرابط التلقائي للمتصفح، ضعه داخل customSiteUrl
+            const customSiteUrl = '';
+            const targetUrl = customSiteUrl || window.location.href;
+
+            if (qrLink) {
+                qrLink.href = targetUrl;
+            }
+
+            qrContainer.innerHTML = '';
+
+            if (typeof QRCode !== 'undefined') {
+                new QRCode(qrContainer, {
+                    text: targetUrl,
+                    width: 96,
+                    height: 96,
+                    colorDark: '#000000',
+                    colorLight: '#ffffff',
+                    correctLevel: QRCode.CorrectLevel.M
+                });
+            } else {
+                const img = document.createElement('img');
+                img.src = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(targetUrl)}`;
+                img.alt = 'Site QR Code';
+                img.className = 'w-24 h-24 object-contain';
+                qrContainer.appendChild(img);
+            }
+        }
+
         function toggleLanguage() {
             if (window.MarasyI18n) {
                 window.MarasyI18n.toggleLang();
@@ -322,6 +371,7 @@
         document.addEventListener('DOMContentLoaded', () => {
             initPushSlider('rightSlider', 5000);
             initPushSlider('leftSlider', 5000);
+            initSiteQrCode();
 
             const mobileBtn = document.getElementById('mobileMenuBtn');
             const mobileMenu = document.getElementById('mobileMenu');

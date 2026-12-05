@@ -33,6 +33,8 @@
             footer_booking_link: 'نموذج الحجز',
             footer_copyright: '© 2026 مكانك هنا. جميع الحقوق محفوظة.',
 
+            footer_qr_label: 'امسح الرابط',
+
             bookings_title: 'الحجوزات | مكانك هنا - Your Place Here',
             booking_badge: 'حجز سريع ومباشر',
             booking_heading: 'احجز طاولتك في مكانك هنا',
@@ -94,6 +96,7 @@
 
             tour_title: 'جولة في الكافي | مكانك هنا - Your Place Here',
             vibes_title: 'أجواء الكافيه | مكانك هنا - Your Place Here'
+	    
         },
         en: {
             hero_main_title: 'Your Place Here',
@@ -125,6 +128,7 @@
             footer_maps_link: 'View on Google Maps',
             footer_booking_link: 'Booking Form',
             footer_copyright: '© 2026 Your Place Here. All rights reserved.',
+            footer_qr_label: 'Scan URL',
 
             bookings_title: 'Bookings | Your Place Here',
             booking_badge: 'Quick & Direct Booking',
