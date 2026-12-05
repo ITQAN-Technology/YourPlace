@@ -1,0 +1,24 @@
+{
+  "name": "YOUR PLACE - مكانك هنا",
+  "short_name": "YOUR PLACE",
+  "description": "المنيو الرقمي والطلب المباشر وحجزات YOUR PLACE",
+  "start_url": "/YourPlace/",
+  "scope": "/YourPlace/",
+  "display": "standalone",
+  "background_color": "#0b192c",
+  "theme_color": "#0b192c",
+  "icons": [
+    {
+      "src": "/YourPlace/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/YourPlace/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
