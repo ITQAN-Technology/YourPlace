@@ -8,6 +8,10 @@
             brand_name: 'مكانك هنا',
             home_btn: 'الرئيسية',
             lang_switch_btn: 'English',
+
+	    pwa_install_btn: 'ثبّت مكانك على هاتفك',
+	    pwa_install_close: 'إغلاق',
+           
             digital_menu_fab: 'المنيو الرقمي',
             complete_booking_fab: 'إتمام الحجز',
 
@@ -96,6 +100,7 @@
 
             tour_title: 'جولة في الكافي | مكانك هنا - Your Place Here',
             vibes_title: 'أجواء الكافيه | مكانك هنا - Your Place Here'
+
 	    
         },
         en: {
@@ -104,6 +109,8 @@
             brand_name: 'Your Place Here',
             home_btn: 'Home',
             lang_switch_btn: 'العربية',
+	    pwa_install_btn: 'Install YOUR PLACE on Your Phone',
+	    pwa_install_close: 'Close',
             digital_menu_fab: 'Digital Menu',
             complete_booking_fab: 'Complete Booking',
 
@@ -191,6 +198,7 @@
 
             tour_title: 'Cafe Tour | Your Place Here',
             vibes_title: 'Cafe Vibes | Your Place Here'
+
         }
     };
 
